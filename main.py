@@ -11,7 +11,10 @@ ENTRY = (
 
 
 def main() -> None:
-    assert "\n" not in ENTRY
+    # Guard the locked one-line entry: no padding, line breaks, or controls.
+    assert ENTRY == ENTRY.strip()
+    assert "\n" not in ENTRY and "\r" not in ENTRY
+    assert all(ord(ch) >= 32 and ord(ch) != 127 for ch in ENTRY)
     assert 1 <= len(ENTRY) <= 160
 
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
